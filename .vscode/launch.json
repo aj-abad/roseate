@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Preview theme",
+      "type": "extensionHost",
+      "request": "launch",
+      "preLaunchTask": "Watch theme",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}"]
+    }
+  ]
+}

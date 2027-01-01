@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Watch theme",
+      "type": "shell",
+      "command": "pnpm dev",
+      "isBackground": true,
+      // VS Code needs a problem matcher to know when a background task is ready.
+      "problemMatcher": {
+        "owner": "roseate",
+        "pattern": { "regexp": "^(.+):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Restarting 'src/build\\.ts'",
+          "endsPattern": "^(Completed|Failed) running 'src/build\\.ts'"
+        }
+      },
+      "presentation": { "reveal": "silent" }
+    }
+  ]
+}

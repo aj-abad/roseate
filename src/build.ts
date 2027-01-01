@@ -7,7 +7,8 @@ const theme = {
   name: 'Roseate',
   type: 'dark',
   colors,
-  semanticHighlighting: true,
+  // TypeScript's semantic tokens replace the key colors, and give a key the type of its value.
+  semanticHighlighting: false,
   tokenColors,
 };
 

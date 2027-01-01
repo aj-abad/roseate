@@ -21,7 +21,7 @@ export const tokenColors: TokenRule[] = [
     scope: ['comment', 'punctuation.definition.comment'],
     settings: {
       fontStyle: 'italic',
-      foreground: palette.commentGreen,
+      foreground: palette.commentGray,
     },
   },
   {
@@ -515,14 +515,14 @@ export const tokenColors: TokenRule[] = [
     name: 'Markdown - Raw Block Fenced',
     scope: ['markup.raw.block.fenced.markdown'],
     settings: {
-      foreground: alpha(palette.black, '50'),
+      foreground: alpha(palette.black, 0.31),
     },
   },
   {
     name: 'Markdown - Fenced Bode Block',
     scope: ['punctuation.definition.fenced.markdown'],
     settings: {
-      foreground: alpha(palette.black, '50'),
+      foreground: alpha(palette.black, 0.31),
     },
   },
   {
@@ -591,17 +591,58 @@ export const tokenColors: TokenRule[] = [
     },
   },
   {
-    name: 'C include keyword',
-    scope: ['keyword.control.directive.include.c'],
+    name: 'parameters',
+    scope: ['meta.function-call.c', 'storage.modifier'],
+    settings: {
+      foreground: palette.parameterPink,
+    },
+  },
+  {
+    name: 'JS and TS object keys',
+    scope: ['meta.object-literal.key', 'meta.object-literal.key string'],
+    settings: {
+      foreground: palette.orchid,
+    },
+  },
+  {
+    // Child scopes, such as `keyword.control`, inherit the style.
+    name: 'Italics',
+    scope: [
+      'keyword',
+      'keyword.operator.new',
+      'storage.type',
+      'storage.modifier',
+      'variable.parameter',
+      'variable.other',
+      'constant.language',
+      'entity.other.attribute-name',
+      'entity.name.type.lifetime.rust',
+      'punctuation.definition.lifetime.rust',
+    ],
+    settings: {
+      fontStyle: 'italic',
+    },
+  },
+  {
+    name: 'Vue static attributes',
+    scope: ['text.html.vue entity.other.attribute-name'],
     settings: {
       fontStyle: '',
     },
   },
   {
-    name: 'parameters',
-    scope: ['meta.function-call.c', 'storage.modifier'],
+    name: 'Vue bindings, events, and directives',
+    scope: ['text.html.vue meta.attribute.directive entity.other.attribute-name'],
     settings: {
-      foreground: palette.parameterPink,
+      fontStyle: 'italic',
+      foreground: palette.gold,
+    },
+  },
+  {
+    name: 'Operators without italics',
+    scope: ['keyword.operator'],
+    settings: {
+      fontStyle: '',
     },
   },
 ];
