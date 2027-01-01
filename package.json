@@ -36,10 +36,12 @@
     "build": "node src/build.ts",
     "dev": "node --watch src/build.ts",
     "typecheck": "tsc",
-    "vscode:prepublish": "pnpm run build"
+    "vscode:prepublish": "pnpm run build",
+    "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@vscode/vsce": "^4.1.1",
     "color": "^5.0.3",
     "typescript": "^7.1.2"
   }
