@@ -1,9 +1,9 @@
 {
-  "name": "roseate",
-  "displayName": "Roseate",
+  "name": "roseate-redux",
+  "displayName": "Roseate Redux",
   "description": "A dark theme which utilizes shades of pink and a tiny bit of spring green.",
-  "version": "0.3.0",
-  "publisher": "endorfina",
+  "version": "1.0.0",
+  "publisher": "AJAbad",
   "icon": "roseate.png",
   "engines": {
     "vscode": "^1.21.0"
@@ -13,7 +13,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/endorfina/roseate"
+    "url": "https://github.com/aj-abad/roseate"
   },
   "keywords": [
     "pink",
@@ -25,7 +25,7 @@
   "contributes": {
     "themes": [
       {
-        "label": "Roseate",
+        "label": "Roseate Redux",
         "uiTheme": "vs-dark",
         "path": "./themes/Roseate-color-theme.json"
       }

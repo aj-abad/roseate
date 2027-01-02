@@ -4,7 +4,7 @@ import { colors } from './workbench.ts';
 import { tokenColors } from './tokens.ts';
 
 const theme = {
-  name: 'Roseate',
+  name: 'Roseate Redux',
   type: 'dark',
   colors,
   // TypeScript's semantic tokens replace the key colors, and give a key the type of its value.

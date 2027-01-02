@@ -1,0 +1,28 @@
+name: Publish
+
+on:
+  push:
+    branches: [master]
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Required for Marketplace Trusted Publishing.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      # A push without a version change must not fail the workflow.
+      - run: pnpm exec vsce publish --oidc --no-dependencies --skip-duplicate
